@@ -2,7 +2,7 @@
 
 เว็บไซต์ร้านคุกกี้ Chip City สองภาษา (ไทย/อังกฤษ) พร้อมหลังบ้านให้เจ้าของร้านแก้ข้อมูลเอง
 
-เว็บจริง: https://chipcity.syntheix.cloud
+เว็บจริง: https://cookies.chipcity.workers.dev
 
 ## มีอะไรบ้าง
 

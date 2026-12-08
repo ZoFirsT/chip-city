@@ -1,16 +1,18 @@
 # Cloudflare settings for the Chip City site (free plan).
 # Deploy with:  npx wrangler deploy
 
-name = "chip-city"
+name = "cookies"
 main = "worker/index.js"
 compatibility_date = "2026-06-01"
 
-# The site's address. The domain must be in the same Cloudflare account; Cloudflare
-# makes the DNS record and HTTPS certificate on deploy. The workers.dev address is
-# switched off so the site has one address only. To use workers.dev instead, delete
-# the routes line and set workers_dev = true (then fix og:image in public/index.html).
-routes = [{ pattern = "chipcity.syntheix.cloud", custom_domain = true }]
-workers_dev = false
+# The shop's own Cloudflare account. Needed because one login can reach several
+# accounts; without it wrangler asks which one to use.
+account_id = "edc67214b18559ce300a137cee5117cd"
+
+# The site's address: https://cookies.chipcity.workers.dev
+# ("cookies" is the name above, "chipcity" is the account's workers.dev name).
+# If the address ever changes, also fix og:image in public/index.html.
+workers_dev = true
 preview_urls = false
 
 # Files in /public are served directly. /api/* always goes to the Worker code
@@ -27,7 +29,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "chip-city"
-database_id = "e243766e-fc1c-4b04-9514-41469f48892a"
+database_id = "79c4f39b-8110-4dc1-843f-487b651fa55e"
 
 [observability]
 enabled = true
