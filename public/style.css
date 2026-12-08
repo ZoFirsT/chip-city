@@ -1,0 +1,553 @@
+/* =====================================================================
+   CHIP CITY: a cute cookie-shop look, still taken from the shop's logo.
+   Chocolate brown instead of black, milk cream, cookie gold and the
+   mascot's coral, plus a peach tint of that coral. Round hand-lettered
+   headings, soft round shapes, and one motif used everywhere: dots, like
+   chocolate chips (polka ground, dotted rules, scalloped edges).
+   Colours and sizes are set once in :root.
+   ===================================================================== */
+
+:root {
+  --ink: #3a2619;
+  --ink-soft: #6b5546;
+  --paper: #fff8ea;
+  --paper-deep: #f8e8cc;
+  --card: #fffdf8;
+  --line: #e6d2ae;
+  --cookie: #dfa968;
+  --cookie-deep: #96602c;
+  --chip: #6b3f1d;
+  --red: #f0704c;
+  --red-ink: #b23a16;
+  --red-dark: #8f2c0e;
+  --red-wash: #ffdccb;
+  --cookie-wash: #f6d6a8;
+
+  --font-display: "Mali", "Anuphan", "Noto Sans Thai", cursive;
+  --font-body: "Anuphan", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-hand: "Mali", "Anuphan", cursive;
+
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-hero: clamp(2.2rem, 1rem + 5.2vw, 4.3rem);
+  --text-h2: clamp(1.7rem, 1.1rem + 2.5vw, 2.75rem);
+  --text-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-fine: 0.95rem;
+
+  --space-section: clamp(3rem, 2.25rem + 3.5vw, 4.5rem);
+  --wrap: 1120px;
+  --stroke: 3px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --scallop: 22px; /* height of one bump on a scalloped edge */
+
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 var(--text-base) / 1.7 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+/* Thai stacks tone marks above the letters: wrapped Thai headings need taller lines. */
+html[lang="th"] :is(h2, h3) { line-height: 1.55; }
+p { text-wrap: pretty; }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font: 700 1.05rem / 1.5 var(--font-display); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+
+.wrap { width: min(var(--wrap), 100% - 2.5rem); margin-inline: auto; }
+.fine { font-size: var(--text-fine); line-height: 1.6; color: var(--ink-soft); }
+.hand { font-family: var(--font-hand); font-weight: 500; }
+.icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 60; padding: 0.6rem 1rem; color: var(--card); background: var(--ink); border-radius: 999px; }
+.skip:focus { top: 1rem; }
+
+/* ---------- buttons: round, and they squish when pressed ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 3rem; padding: 0.5em 1.5em;
+  font: 700 1rem / 1.3 var(--font-display); text-decoration: none;
+  color: var(--ink); background: var(--red);
+  border: var(--stroke) solid var(--ink); border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform var(--dur-fast) var(--bounce), box-shadow var(--dur-fast), background-color var(--dur-fast);
+}
+.btn:hover { background: #f58263; transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.btn:focus-visible { border-radius: 999px; }
+.btn[disabled] { cursor: progress; color: var(--ink-soft); background: var(--paper-deep); transform: none; box-shadow: none; }
+.btn-small { min-height: 2.75rem; padding: 0.3em 1.1em; font-size: 0.95rem; white-space: nowrap; box-shadow: 0 3px 0 var(--ink); }
+.btn-small:hover { box-shadow: 0 5px 0 var(--ink); }
+.btn-ghost, .btn-ghost:hover, .btn-ghost:active { background: var(--card); box-shadow: none; }
+.btn-ghost:hover { background: #fff; transform: translateY(-2px) rotate(-1.5deg); }
+.btn-ghost:active { transform: scale(0.96); }
+.btn-text { padding: 0.25em 0.1em; background: none; border: 0; font-weight: 600; color: var(--red-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.btn-text:hover { color: var(--red-dark); }
+
+.icon-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; background: var(--card); border: 2.5px solid var(--ink); border-radius: 50%; transition: background-color var(--dur-fast), transform var(--dur-fast) var(--bounce); }
+.icon-btn:hover { background: var(--red-wash); transform: scale(1.08); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; }
+.actions-center { justify-content: center; }
+
+/* ---------- header ---------- */
+
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 3px dotted var(--cookie); }
+.header-row { display: flex; align-items: center; gap: 0.75rem 1.5rem; min-height: 4rem; padding-block: 0.5rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.brand-mark { width: 2.75rem; height: 2.75rem; flex: none; }
+.brand-name { font: 700 1.55rem / 1.2 var(--font-display); white-space: nowrap; }
+.nav { display: none; gap: 1.6rem; margin-left: auto; font-weight: 600; }
+.nav a { padding: 0.5rem 0; text-decoration: none; }
+.nav a:hover { text-decoration: underline wavy var(--red); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+.header-tools { display: flex; align-items: center; gap: 0.9rem; margin-left: auto; }
+.lang { display: inline-flex; }
+.lang button { min-width: 2.5rem; min-height: 2.75rem; padding: 0 0.45rem; font-size: 0.9rem; white-space: nowrap; color: var(--ink-soft); background: none; border: 0; }
+.lang button[aria-pressed="true"] { font-weight: 600; color: var(--ink); text-decoration: underline var(--red); text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
+.lang button:focus-visible { outline-offset: -3px; }
+.tag { display: inline-block; padding: 0.1rem 0.7rem; font-size: 0.82rem; font-weight: 600; color: var(--card); background: var(--ink); border-radius: 999px; }
+
+@media (min-width: 56rem) {
+  .nav { display: flex; }
+  .header-tools { margin-left: 0; }
+}
+/* Phones and tablets: the section links move to a second, scrollable row under the logo. */
+@media (max-width: 55.99rem) {
+  html { scroll-padding-top: 7rem; }
+  .header-row { flex-wrap: wrap; row-gap: 0; padding-bottom: 0; }
+  .nav { display: flex; order: 3; flex: 1 1 100%; gap: 1.4rem; margin: 0; overflow-x: auto; scrollbar-width: none; font-size: 0.95rem; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 0.2rem 0 0.55rem; white-space: nowrap; }
+}
+/* Phones: one slim sticky row (logo, language, "write a note"). The section links would add a
+   second row and take too much of a small screen; the hero buttons and a short scroll cover them. */
+@media (max-width: 30rem) {
+  html { scroll-padding-top: 5rem; }
+  .nav { display: none; }
+  .header-row { padding-bottom: 0.5rem; }
+}
+@media (max-width: 26rem) {
+  .brand-mark { width: 2.25rem; height: 2.25rem; }
+  .site-header .brand-name { font-size: 1.3rem; }
+  .header-row { gap: 0.6rem; }
+  .header-tools { gap: 0.4rem; }
+  .site-header .btn-small { padding-inline: 0.85em; }
+}
+/* The header logo needs room: on the narrowest phones it gives way to the name and buttons. */
+@media (max-width: 23rem) {
+  .brand-mark-wide { display: none; }
+}
+@media (max-width: 22rem) {
+  .site-header .brand-name { font-size: 1.1rem; }
+  .header-row { gap: 0.4rem; }
+  .header-tools { gap: 0.2rem; }
+  .lang button { min-width: 2.2rem; padding: 0 0.3rem; font-size: 0.85rem; }
+  .site-header .btn-small { padding-inline: 0.7em; font-size: 0.9rem; }
+}
+
+/* ---------- hero: peach polka dots and the mascot ---------- */
+
+.hero {
+  position: relative;
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) calc(clamp(2.25rem, 1.5rem + 4vw, 4.5rem) + var(--scallop));
+  background-color: var(--red-wash);
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.45) 0 6px, transparent 7px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.45) 0 6px, transparent 7px);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 28px;
+}
+/* The bottom edge is scalloped, like the rim of a cookie, in the colour of the band below. */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--scallop);
+  background: radial-gradient(circle at 50% 100%, var(--cookie) 0 calc(var(--scallop) - 1px), transparent var(--scallop)) repeat-x center bottom / calc(var(--scallop) * 2) var(--scallop);
+}
+.hero-grid { display: grid; gap: 2.25rem; align-items: center; }
+.hero h1 { font-size: var(--text-hero); line-height: 1.28; }
+.hero h1 span { display: block; }
+.lead { max-width: 33rem; margin-top: 1rem; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); line-height: 1.75; }
+.hero .actions { margin-top: 1.75rem; }
+
+.hero-card { position: relative; display: grid; justify-items: center; gap: 1rem; }
+/* The logo sits on its own white plate, with a ring of dots round the rim. */
+.iris {
+  display: grid; place-items: center;
+  width: min(20rem, 100%); aspect-ratio: 1;
+  background: #fff; border: 12px dotted var(--red); border-radius: 50%;
+  box-shadow: 0 0 0 var(--stroke) var(--ink); overflow: hidden;
+}
+/* The cookie waves (animated WebP); visitors who ask for less motion get the still picture instead. */
+picture { display: contents; }
+.mascot { display: block; width: 100%; height: auto; animation: mascot-bob 2.4s ease-in-out infinite; }
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.bubble {
+  position: relative; justify-self: end; margin-right: 2%; margin-bottom: -1.5rem; z-index: 1;
+  padding: 0.6rem 1.2rem; font: 700 1.02rem / 1.5 var(--font-display);
+  background: var(--card); border: var(--stroke) solid var(--ink); border-radius: 1.6rem;
+}
+.bubble span { display: block; }
+.bubble::after {
+  content: ""; position: absolute; left: 1.8rem; bottom: -0.72rem; width: 1.1rem; height: 1.1rem;
+  background: var(--card); border: solid var(--ink); border-width: 0 var(--stroke) var(--stroke) 0; border-bottom-right-radius: 4px; transform: rotate(45deg) skew(8deg, 8deg);
+}
+.tally { min-height: 1.7em; font-weight: 600; text-align: center; }
+.tally strong { padding: 0 0.15em; font: 700 1.6em / 1 var(--font-display); color: var(--red-ink); }
+.sample-tag { padding: 0.15rem 0.9rem; font-size: var(--text-fine); font-weight: 600; background: var(--card); border: 2px dashed var(--ink); border-radius: 999px; }
+
+@media (min-width: 56rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem; }
+}
+/* Small screens: headline and buttons first, then the mascot with its speech bubble beside it. */
+@media (max-width: 55.99rem) {
+  .hero-grid { gap: 1.75rem; }
+  .hero-card { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 0.75rem 1rem; }
+  .iris { grid-area: 1 / 1; width: min(12.5rem, 44vw); border-width: 8px; }
+  .bubble { grid-area: 1 / 2; justify-self: start; max-width: 16rem; margin: 0; padding: 0.5rem 0.9rem; font-size: clamp(0.9rem, 3.9vw, 1rem); }
+  .bubble::after { left: -0.72rem; bottom: calc(50% - 0.55rem); transform: rotate(135deg) skew(8deg, 8deg); }
+  .tally, .sample-tag { grid-column: 1 / -1; justify-self: start; text-align: left; }
+}
+/* Phones: the bubble sits on its own row above the plate, so its two lines never break up. */
+@media (max-width: 30rem) {
+  .hero-card { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .bubble { grid-area: auto; justify-self: center; max-width: none; margin-bottom: -0.4rem; font-size: 0.95rem; text-align: center; }
+  .bubble::after { left: calc(50% - 0.55rem); bottom: -0.72rem; transform: rotate(45deg) skew(8deg, 8deg); }
+  .iris { grid-area: auto; width: min(12.5rem, 62vw); border-width: 7px; }
+  .tally, .sample-tag { justify-self: center; text-align: center; }
+}
+/* Phones: stacked buttons and channel pills share one width, and the header
+   shows only the language you can switch to, so it stays on one line. */
+@media (max-width: 30rem) {
+  .lang button[aria-pressed="true"] { display: none; }
+  .hero .actions .btn, .order-links li { flex: 1 1 100%; }
+  .order-links { width: 100%; }
+  .order-links a { width: 100%; justify-content: center; }
+}
+
+/* ---------- cookie bands: the order strip and the footer ---------- */
+
+/* Cookie gold, with one row of chocolate chips along the top, clear of the text. */
+.order, .site-footer {
+  position: relative;
+  background-color: var(--cookie);
+  background-image:
+    radial-gradient(ellipse 7px 5px at 24px 18px, var(--chip) 0 96%, transparent 100%),
+    radial-gradient(ellipse 5px 6px at 92px 30px, var(--chip) 0 96%, transparent 100%),
+    radial-gradient(ellipse 8px 6px at 158px 13px, var(--chip) 0 96%, transparent 100%),
+    radial-gradient(ellipse 5px 4px at 216px 32px, var(--chip) 0 96%, transparent 100%);
+  background-size: 250px 44px;
+  background-repeat: repeat-x;
+  background-position: 0 0.3rem;
+}
+.order { padding-block: 3.5rem calc(clamp(1.75rem, 1.25rem + 2vw, 2.75rem) + var(--scallop)); }
+.order::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--scallop);
+  background: radial-gradient(circle at 50% 100%, var(--paper) 0 calc(var(--scallop) - 1px), transparent var(--scallop)) repeat-x center bottom / calc(var(--scallop) * 2) var(--scallop);
+}
+/* The channel pills sit right under the line that points to them. */
+/* Heading, then the channel pills; the cookie with a phone stands beside the heading
+   (beside both on wide screens) until the shop's own cookie photos take its place. */
+.order-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: center; gap: 1.1rem 1rem; }
+.order-head { grid-column: 1; grid-row: 1; }
+.order-art { grid-column: 2; grid-row: 1; justify-self: end; width: 6rem; height: 6rem; }
+.order-links { grid-column: 1 / -1; }
+.order:has(.menu-grid) .order-art { display: none; }
+@media (min-width: 48rem) {
+  .order-art { grid-row: 1 / span 2; width: 9rem; height: 9rem; }
+  .order-links { grid-column: 1; }
+}
+.order-head p { margin-top: 0.5rem; font-size: 1.1rem; }
+.order-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.order-links a {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.4rem 1.4rem 0.4rem 1.15rem;
+  font-weight: 600; text-decoration: none; background: var(--card);
+  border: var(--stroke) solid var(--ink); border-radius: 999px;
+  transition: transform var(--dur-fast) var(--bounce), background-color var(--dur-fast);
+}
+.order-links a:hover { background: #fff; transform: translateY(-2px) rotate(-1.5deg); }
+.order-links small { font-size: 0.88rem; font-weight: 400; color: var(--ink-soft); }
+.order .shop-part { margin-top: 1.5rem; }
+.order-steps { max-width: 44rem; font-size: 1.1rem; font-weight: 500; white-space: pre-line; }
+
+.menu-title { margin-bottom: 1rem; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 1rem; }
+.menu-item { display: flex; flex-direction: column; background: var(--card); border: var(--stroke) solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.menu-item img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--paper-deep); }
+.menu-body { display: grid; gap: 0.25rem; padding: 0.6rem 0.9rem 0.8rem; }
+.menu-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 0.75rem; font-weight: 600; line-height: 1.4; }
+.menu-price { font-variant-numeric: tabular-nums; color: var(--red-ink); }
+.menu-desc { font-size: var(--text-fine); line-height: 1.55; color: var(--ink-soft); }
+.menu-photo { position: relative; }
+.menu-sold-out { justify-self: start; margin-top: 0.15rem; padding: 0 0.65rem; font-size: 0.8rem; font-weight: 600; color: var(--card); background: var(--ink); border-radius: 999px; }
+.menu-photo .menu-sold-out { position: absolute; top: 0.6rem; left: 0.6rem; margin: 0; border: 2px solid var(--card); }
+.menu-photo:not(:has(img)) .menu-sold-out { position: static; margin: 0.6rem 0.9rem 0; }
+.menu-item[data-sold-out] img { opacity: 0.6; }
+.menu-item[data-sold-out] .menu-price { color: var(--ink-soft); }
+
+/* A gap the shop still has to fill. Drawn in local preview only (see app.js). */
+.slot { padding: 0.8rem 1rem; font-size: var(--text-fine); line-height: 1.55; background: rgba(255, 253, 248, 0.6); border: 2px dashed currentColor; border-radius: var(--radius-sm); }
+.slot strong { display: block; font-weight: 600; }
+.slot em { display: block; margin-top: 0.2rem; font-style: normal; color: var(--ink-soft); }
+.slot-label { display: inline-block; margin-bottom: 0.3rem; padding: 0 0.7rem; font-size: 0.8rem; font-weight: 600; color: var(--card); background: var(--ink); border-radius: 999px; }
+
+/* ---------- sections ---------- */
+
+.section { padding-block: var(--space-section); }
+.section-sub { max-width: 38rem; margin-top: 0.6rem; font-size: 1.1rem; }
+.notice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 1.5rem; padding: 0.7rem 1.1rem; font-weight: 600; background: var(--card); border: 2.5px solid var(--ink); border-radius: var(--radius-sm); }
+
+/* A peach band with a scalloped edge top and bottom, like the hero: it sets the jars apart. */
+.band {
+  position: relative; margin-top: var(--scallop);
+  padding-bottom: calc(var(--space-section) + var(--scallop));
+  background: var(--red-wash);
+}
+.band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; height: var(--scallop); }
+.band::before {
+  top: calc(1px - var(--scallop));
+  background: radial-gradient(circle at 50% 100%, var(--red-wash) 0 calc(var(--scallop) - 1px), transparent var(--scallop)) repeat-x center bottom / calc(var(--scallop) * 2) var(--scallop);
+}
+.band::after {
+  bottom: -1px;
+  background: radial-gradient(circle at 50% 100%, var(--paper) 0 calc(var(--scallop) - 1px), transparent var(--scallop)) repeat-x center bottom / calc(var(--scallop) * 2) var(--scallop);
+}
+/* Before the first photo the photo section is hidden on the live site: the peach band then runs
+   straight into the cookie footer, with no cream strip between them. */
+#jars:has(+ #photos[hidden])::after { background-image: radial-gradient(circle at 50% 100%, var(--cookie) 0 calc(var(--scallop) - 1px), transparent var(--scallop)); }
+main:has(#photos[hidden]) + .site-footer { margin-top: 0; }
+main:has(#photos[hidden]) + .site-footer::before { display: none; }
+
+/* ---------- where the money and notes go / who we are ---------- */
+
+.letter-grid { display: grid; gap: 2.5rem; align-items: start; }
+.rules { display: grid; gap: 1.4rem 2.5rem; margin-top: 2rem; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.7; counter-reset: rule; }
+/* Three cards, each its own tint: the cookie acts out the step beside the words,
+   with the step number on a small coral button at the drawing's corner. */
+.rules li {
+  position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; gap: 0 1.25rem;
+  padding: 1rem 1.25rem 1.1rem; background: var(--red-wash); border-radius: var(--radius); counter-increment: rule;
+}
+.rules li:nth-child(2) { background: var(--cookie-wash); }
+.rules li:nth-child(3) { background: var(--paper-deep); }
+.rules li::before {
+  content: counter(rule); position: absolute; top: 0.7rem; left: 0.8rem; z-index: 1;
+  display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+  font: 700 1rem / 1 var(--font-display); background: var(--red); border: 2.5px solid var(--ink); border-radius: 50%;
+}
+.rule-art { display: block; width: 6rem; height: 6rem; }
+/* Narrow cards (phones, or three side by side): the drawing sits above the words. */
+@media (max-width: 29.99rem) {
+  .rules li { display: block; }
+  .rule-art { width: 5.25rem; height: 5.25rem; margin: 0 0 0.35rem 0.6rem; }
+}
+.rules .shop-part { margin-top: 0.6rem; }
+.share-rule { font-weight: 600; }
+.rules .slot { font-size: var(--text-fine); }
+
+.who { display: grid; gap: 2rem; }
+.who h3 { margin-bottom: 0.7rem; }
+.who-block p + p { margin-top: 0.6rem; }
+.who-block p { white-space: pre-line; }
+.who-photo { display: block; width: 7.5rem; height: 7.5rem; margin-bottom: 0.9rem; object-fit: cover; border: var(--stroke) solid var(--ink); border-radius: 50%; }
+.who-name { font: 700 1.2rem / 1.5 var(--font-display); }
+
+@media (min-width: 56rem) {
+  /* Alone, the three points sit side by side; with the "who" column beside them they stack. */
+  .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  #letter:not(.has-who) .rules li { display: block; }
+  #letter:not(.has-who) .rule-art { margin: 0 0 0.35rem 0.6rem; }
+  .has-who .rules { grid-template-columns: minmax(0, 1fr); }
+  .has-who .letter-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 4rem; }
+  .has-who .who { padding-top: 0.6rem; }
+}
+
+/* ---------- the two jars ---------- */
+
+.jars { display: grid; gap: 3.5rem 0; margin-top: 2.25rem; }
+.jar-stand { display: grid; justify-items: center; align-items: end; }
+/* A short shelf under each jar. */
+.jar-stand::after { content: ""; width: min(19rem, 88%); height: 5px; background: var(--ink); border-radius: 999px; }
+.jar { width: min(13.5rem, 52%); margin-bottom: -5px; transform-origin: 50% 100%; }
+.jar:hover { animation: jar-wiggle 0.6s var(--ease); }
+@keyframes jar-wiggle { 25% { transform: rotate(-3deg); } 60% { transform: rotate(2.5deg); } }
+.jar svg { display: block; width: 100%; height: auto; overflow: visible; }
+.jar-glass { fill: rgba(255, 255, 255, 0.8); }
+.jar-outline { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.jar-lid { fill: var(--red); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.jar-item { stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.jar-fold { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.jar-heart { fill: var(--card); }
+.jar-coin-mark { font: 700 12px var(--font-body); fill: var(--ink); text-anchor: middle; }
+/* The jars borrow the mascot's face: pie-cut eyes, a smile and two blushes. */
+.jar-eye { fill: var(--ink); }
+.jar-eye-cut { fill: #fff; }
+.jar-smile { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+.jar-cheek { fill: var(--red); opacity: 0.45; }
+.jar-drop { animation: jar-drop 0.75s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes jar-drop { from { transform: translateY(-190px) rotate(-22deg); } }
+
+/* Each jar's words sit centred under it. */
+.jar-info { display: grid; justify-items: center; align-content: start; gap: 0.9rem; padding-top: 1.5rem; text-align: center; }
+.big-number { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.3rem 0.7rem; line-height: 1.3; }
+.big-number strong { font: 700 clamp(2.6rem, 2rem + 3vw, 4rem) / 1.05 var(--font-display); font-variant-numeric: tabular-nums; }
+.big-number .currency { margin-right: 0.08em; font: 600 0.5em / 1 var(--font-body); }
+.jar-info .fine { max-width: 24rem; text-wrap: balance; }
+
+.goal { width: min(100%, 24rem); }
+.goal-bar { height: 1.3rem; background: var(--card); border: var(--stroke) solid var(--ink); border-radius: 999px; overflow: hidden; }
+.goal-bar span { display: block; height: 100%; background: var(--red); border-right: var(--stroke) solid var(--ink); border-radius: 0 999px 999px 0; transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease); }
+.goal .fine { margin-top: 0.35rem; }
+
+/* The transfer list, kept like a little till receipt, centred under both jars. */
+.ledger-none { margin-top: 2rem; text-align: center; }
+.receipt { width: min(100%, 34rem); margin: 2.5rem auto 0; padding: 1rem 1.2rem 0.95rem; text-align: left; background: var(--card); border-radius: var(--radius); font-variant-numeric: tabular-nums; }
+.receipt h4 { padding-bottom: 0.55rem; text-align: center; border-bottom: 3px dotted var(--cookie); }
+.receipt li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; padding: 0.55rem 0; border-bottom: 2px dotted var(--cookie); }
+.ledger-amount { font-weight: 600; text-align: right; }
+.ledger-slip { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 0.35rem; justify-self: start; margin-top: 0.15rem; }
+.ledger-slip svg { width: 1.05em; height: 1.05em; }
+.receipt-note { margin-top: 0.7rem; text-align: center; text-wrap: balance; }
+.receipt-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.15rem; padding-top: 0.6rem; font-weight: 600; }
+.receipt-total strong { font: 700 1.35rem / 1.2 var(--font-display); }
+
+@media (min-width: 52rem) {
+  .jars { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; }
+  .jar { width: min(13.5rem, 62%); }
+}
+
+/* ---------- photos ---------- */
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.frame { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--card); border: var(--stroke) solid var(--ink); border-radius: var(--radius); overflow: hidden; transition: transform var(--dur-fast) var(--bounce); }
+button.frame:hover { transform: translateY(-4px); }
+button.frame:hover .frame-caption { text-decoration: underline wavy var(--red); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.frame-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--red-wash); border-bottom: var(--stroke) solid var(--ink); }
+.frame-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame-empty { display: grid; justify-items: center; gap: 0.3rem; font-size: var(--text-fine); color: var(--ink-soft); }
+.frame-caption { display: block; padding: 0.65rem 0.95rem 0; font-weight: 600; line-height: 1.45; }
+.frame-date { display: block; padding: 0.1rem 0.95rem 0.75rem; font-size: var(--text-fine); color: var(--ink-soft); }
+.gallery-empty { grid-column: 1 / -1; display: grid; justify-items: center; gap: 0.2rem; padding: 2rem 1.5rem; text-align: center; background: var(--card); border: 3px dotted var(--cookie); border-radius: var(--radius); }
+.gallery-empty strong { font: 700 1.3rem / 1.4 var(--font-display); }
+.consent { max-width: 38rem; margin-top: 1.5rem; }
+
+/* ---------- footer ---------- */
+
+.site-footer { margin-top: var(--scallop); padding-block: 3.5rem 1.5rem; }
+.site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(1px - var(--scallop)); height: var(--scallop);
+  background: radial-gradient(circle at 50% 100%, var(--cookie) 0 calc(var(--scallop) - 1px), transparent var(--scallop)) repeat-x center bottom / calc(var(--scallop) * 2) var(--scallop);
+}
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.75rem 4rem; }
+.footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+.footer-art { flex: none; width: clamp(4.5rem, 3.5rem + 3vw, 6rem); height: auto; }
+.footer-name { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem); }
+.footer-title { margin-bottom: 0.3rem; font: 700 1.1rem / 1.6 var(--font-display); }
+.socials a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.socials a:hover span { text-decoration: underline wavy; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.socials small { font-size: 0.9rem; font-weight: 400; }
+.footer-base { margin-top: 2rem; padding-top: 1rem; font-size: var(--text-fine); border-top: 3px dotted var(--ink); }
+
+/* ---------- dialogs ---------- */
+
+.sheet { width: min(34rem, 100% - 2rem); max-height: min(92vh, 46rem); max-height: min(92dvh, 46rem); padding: 1.75rem clamp(1.25rem, 1rem + 2vw, 2.25rem) 1.75rem; overflow: auto; color: var(--ink); background: var(--paper); border: var(--stroke) solid var(--ink); border-radius: 28px; }
+.sheet::backdrop { background: rgba(58, 38, 25, 0.55); }
+.sheet-wide { width: min(52rem, 100% - 2rem); }
+.sheet h2 { font-size: 1.7rem; padding-right: 3rem; }
+.sheet-close { position: absolute; top: 0.9rem; right: 0.9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: var(--card); border: 2.5px solid var(--ink); border-radius: 50%; transition: background-color var(--dur-fast), transform var(--dur-fast) var(--bounce); }
+.sheet-close:hover { background: var(--red); transform: rotate(90deg); }
+
+/* The customer's own note: ruled paper and handwriting. */
+.note-paper { margin-top: 1rem; padding: 0.9rem 1.15rem 1rem; background: var(--card); border: var(--stroke) solid var(--ink); border-radius: var(--radius); }
+.note-to { font-size: 1.2rem; line-height: 2.2rem; }
+.note-to::after { content: " \2665\FE0E"; color: var(--red); }
+.ruled { display: block; width: 100%; padding: 0 0.1rem; resize: none; border: 0; border-radius: 2px; background: linear-gradient(transparent calc(100% - 2px), var(--line) 0) 0 0 / 100% 2.2rem local; font: 500 1.15rem / 2.2rem var(--font-hand); }
+/* While you write, the whole sheet of paper gets a soft coral ring. */
+.ruled:focus-visible { outline: 0; }
+.note-paper:focus-within { box-shadow: 0 0 0 4px var(--red-wash), 0 0 0 7px var(--red); }
+.note-paper:has([aria-invalid="true"]) { border-color: var(--red-dark); background: #fff1ea; }
+.ruled::placeholder, .hand-input::placeholder { color: #856f5f; opacity: 1; }
+.field-label { display: block; margin-top: 0.9rem; font-size: var(--text-fine); font-weight: 600; color: var(--ink-soft); }
+.hand-input { width: 100%; min-height: 2.75rem; padding: 0.2rem 0.1rem; background: transparent; border: 0; border-bottom: 2px solid var(--cookie-deep); border-radius: 0; font: 500 1.15rem / 1.6 var(--font-hand); }
+.hand-input:focus-visible { border-bottom-color: var(--ink); }
+.field-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.45rem; font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.field-meta span { margin-left: auto; }
+.error { font-size: 1rem; font-weight: 600; color: var(--red-dark); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sheet-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.25rem; margin-top: 1.25rem; padding-bottom: 4px; }
+.sheet-foot .fine { flex: 1 1 12rem; }
+.data-note { margin-top: 0.75rem; }
+.data-note summary { padding-block: 0.6rem; font-size: var(--text-fine); font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+.data-note summary:hover { color: var(--ink); }
+.data-note p { padding-bottom: 0.25rem; }
+.sample-note { margin-top: 0.9rem; padding: 0.4rem 0.9rem; border: 2px dashed var(--ink); border-radius: var(--radius-sm); }
+.note-success { display: grid; justify-items: center; gap: 0.6rem; padding-block: 0.5rem 0.25rem; text-align: center; }
+.note-success h2 { padding: 0; }
+.note-success p { text-wrap: balance; }
+.note-success:focus { outline: 0; }
+.note-success .actions { margin-top: 0.6rem; padding-bottom: 4px; }
+.success-art { width: 11rem; height: auto; animation: mascot-bob 2.4s ease-in-out infinite; }
+.success-count { font: 700 1.3rem / 1.3 var(--font-display); color: var(--red-ink); }
+
+.media-frame { display: grid; place-items: center; min-height: 12rem; margin-top: 1rem; background: var(--paper-deep); border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm); overflow: hidden; }
+.media-frame img { display: block; max-width: 100%; max-height: 68vh; max-height: 68dvh; object-fit: contain; }
+.lightbox-bar { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.lightbox-bar p { flex: 1; text-align: center; font-weight: 600; }
+
+@media (max-width: 34rem) {
+  .sheet { width: 100%; max-width: 100%; max-height: 94vh; max-height: 94dvh; margin: auto 0 0; border-width: var(--stroke) 0 0; border-radius: 28px 28px 0 0; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  .sheet-foot .btn { width: 100%; }
+}
+
+/* ---------- 404 page ---------- */
+
+.lost {
+  display: grid; justify-items: center; align-content: center; gap: 0.6rem;
+  min-height: 100vh; min-height: 100dvh; padding: 2rem 1.25rem; text-align: center;
+  background-color: var(--red-wash);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0 6px, transparent 7px), radial-gradient(circle, rgba(255, 255, 255, 0.45) 0 6px, transparent 7px);
+  background-size: 56px 56px; background-position: 0 0, 28px 28px;
+}
+.lost-mascot { width: min(12.5rem, 55vw); height: auto; margin-bottom: 1.25rem; background: #fff; border: 10px dotted var(--red); border-radius: 50%; box-shadow: 0 0 0 var(--stroke) var(--ink); }
+.lost h1 { font-size: var(--text-h2); line-height: 1.5; }
+.lost-en { font-weight: 600; color: var(--ink-soft); }
+.lost .btn { margin-top: 1rem; }
+.lost-en-inline { font-size: 0.85em; font-weight: 500; }
+.lost-en-inline::before { content: "·"; margin: 0 0.45em; }
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .mascot, .success-art, .jar:hover { animation: none; }
+  .btn:hover, .btn-ghost:hover, .order-links a:hover, button.frame:hover, .icon-btn:hover, .sheet-close:hover { transform: none; }
+}

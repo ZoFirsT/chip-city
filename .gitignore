@@ -1,0 +1,7 @@
+# Local database and local-only password: never upload these.
+.local/
+.dev.vars
+
+node_modules/
+.wrangler/
+.DS_Store

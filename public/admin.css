@@ -1,0 +1,295 @@
+/* Admin page only. Shares colours, buttons and type with style.css, but is
+   lighter and denser: it is a tool, not a storefront. Thick outlines are kept
+   for main buttons; cards use thin lines so a long list stays calm. */
+
+:root {
+  /* Status colours, the same everywhere: green = done or filled in, grey = paused. */
+  --ok: #2f6b3f;
+  --ok-wash: #e2f0df;
+  --grey: #6f6157;
+  --grey-wash: #efe7dc;
+  --save-bar-room: 6.5rem; /* kept clear above a sticky save bar when a field scrolls into view */
+}
+
+.admin .btn, .admin .btn:hover { box-shadow: none; transform: none; }
+.admin .btn:active { transform: none; background: var(--red-ink); color: var(--card); }
+.admin .btn-ghost:active { background: var(--line); color: var(--ink); }
+/* Thick outlines are for the main button of each place; the rest step back. */
+.admin .btn-ghost { border-width: 1.5px; }
+
+.admin-header-row { display: flex; align-items: center; gap: 0.9rem; padding-block: 0.55rem; }
+.admin-header-row .header-tools { margin-left: auto; gap: 1rem; }
+.admin-header-row .tag, .admin-header-row .btn-text, .admin-header-row .btn { white-space: nowrap; }
+@media (max-width: 30rem) { .admin-header .brand-name { display: none; } .admin-header-row { gap: 0.6rem; } .admin-header-row .header-tools { gap: 0.7rem; } }
+.admin-header .brand, .admin-header .brand-mark { flex: none; }
+@media (max-width: 24rem) { .admin-header-row .btn-text { display: none; } }
+.admin-main { padding-block: 2rem 5rem; }
+.admin h1 { font-size: 1.8rem; }
+.admin h2 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+
+.input { display: block; width: 100%; min-height: 2.9rem; padding: 0.5rem 0.8rem; background: #fff; border: 1.5px solid var(--cookie-deep); border-radius: var(--radius-sm); transition: border-color var(--dur-fast); }
+.input:hover { border-color: var(--chip); }
+.input:focus-visible { border-color: var(--ink); outline-offset: 1px; }
+.input-short { max-width: 12rem; }
+/* A picture picker that speaks Thai whatever the phone's language: a button and the chosen file's name. */
+.file-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.form-card .file-pick .fine { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.admin .field-label { margin-top: 0.9rem; margin-bottom: 0.25rem; }
+.admin .error { margin-top: 0.6rem; }
+.date-be { color: var(--ink-soft); }
+
+/* ---------- sign in ---------- */
+
+.login-card { display: grid; gap: 0.4rem; justify-items: center; width: min(26rem, 100%); margin: clamp(1.5rem, 8vh, 5rem) auto 0; padding: 2.5rem 2rem 2rem; background: var(--card); border: var(--stroke) solid var(--ink); border-radius: var(--radius); text-align: center; }
+.login-card form { width: 100%; text-align: left; }
+.login-card .btn { width: 100%; margin-top: 1.25rem; }
+.login-mascot { width: 6rem; height: 6rem; margin-bottom: 0.4rem; background: #fff; border: 6px dotted var(--red); border-radius: 50%; }
+
+/* /start (start.html): the first password, then the way on */
+.start-show { margin-top: 0.5rem; font-weight: 500; }
+.start-choices { display: grid; gap: 0.75rem; width: 100%; margin-top: 1.25rem; }
+.login-card .start-choices .btn { margin-top: 0; }
+.login-card h1:focus { outline: none; } /* focused only so screen readers announce it; it is not a control */
+
+/* ---------- tabs ---------- */
+
+.tabs { display: flex; gap: 0.25rem; overflow-x: auto; border-bottom: 1.5px dashed var(--line); }
+.tab { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 3rem; padding: 0.4rem 1.1rem; background: none; border: 0; border-bottom: 3px solid transparent; font-weight: 600; color: var(--ink-soft); transition: color var(--dur-fast), border-color var(--dur-fast); }
+.tab .icon { width: 1.2rem; height: 1.2rem; }
+.tab:hover { color: var(--ink); }
+/* The strip scrolls sideways, so the focus ring is drawn inside the tab. */
+.tab:focus-visible { outline-offset: -4px; }
+.tab[aria-selected="true"] { color: var(--red-ink); border-bottom-color: var(--red-ink); }
+.tab[data-unsaved="true"]::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; background: var(--red-ink); border-radius: 50%; box-shadow: 0 0 0 2px var(--card); }
+.panel { padding-top: 1.75rem; }
+.badge { min-width: 1.5rem; padding: 0 0.4rem; font-size: 0.8rem; line-height: 1.5rem; text-align: center; color: var(--card); background: var(--red-ink); border-radius: 999px; }
+
+/* On a phone the tabs become a bar along the bottom edge, in reach of a thumb. */
+@media (max-width: 47.99rem) {
+  /* --tabbar-height is the bar itself; --tabbar is how much of the screen edge it takes right now. */
+  :root { --tabbar-height: calc(4rem + env(safe-area-inset-bottom)); --tabbar: var(--tabbar-height); }
+  .admin .site-header { position: static; } /* the screen is short once the keyboard is up */
+  /* While typing, the bar steps aside for the keyboard and a sticky save bar drops to the edge. */
+  html:has(:is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus) { --tabbar: 0px; }
+  html:has(:is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus) .tabs { display: none; }
+  html { scroll-padding-bottom: var(--tabbar); }
+  .tabs { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: visible; background: var(--card); border-top: 1.5px solid var(--line); border-bottom: 0; box-shadow: 0 -6px 18px rgba(58, 38, 25, 0.07); }
+  .tab { position: relative; flex-direction: column; justify-content: center; gap: 0.15rem; min-height: 4rem; padding: 0.35rem 0.1rem 0.4rem; font-size: 0.8rem; line-height: 1.2; border-bottom: 0; }
+  .tab .icon { width: 1.45rem; height: 1.45rem; }
+  .tab[aria-selected="true"]::before { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 3px; background: var(--red-ink); border-radius: 0 0 3px 3px; }
+  .tab[data-unsaved="true"]::after { position: absolute; top: 0.55rem; left: calc(50% + 0.55rem); }
+  .tab .badge { position: absolute; top: 0.3rem; left: calc(50% + 0.35rem); min-width: 1.25rem; padding: 0 0.3rem; font-size: 0.7rem; line-height: 1.25rem; }
+  .admin-main { padding-top: 0.75rem; padding-bottom: calc(var(--tabbar-height) + 2.5rem); }
+  .panel { padding-top: 1rem; }
+}
+
+.panel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin-bottom: 1.25rem; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.panel-grid { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 52rem) { .panel-grid { grid-template-columns: minmax(18rem, 24rem) 1fr; gap: 3rem; } }
+
+.segmented { display: inline-flex; padding: 3px; background: var(--paper-deep); border-radius: 999px; }
+.segmented button { min-height: 2.5rem; padding: 0 1rem; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.segmented button[aria-pressed="true"] span { color: var(--card); }
+.segmented span { font-variant-numeric: tabular-nums; color: var(--red-ink); }
+
+.form-card { padding: 1.5rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
+.form-card .btn { margin-top: 1.25rem; }
+.form-card .fine { margin-top: 0.4rem; }
+
+/* Status labels, one look across the page. */
+.chip { display: inline-block; padding: 0 0.6rem; font-size: 0.78rem; font-weight: 600; line-height: 1.65; white-space: nowrap; border-radius: 999px; }
+.chip-new { color: var(--red-ink); background: var(--red-wash); }
+.chip-done { color: var(--ok); background: var(--ok-wash); }
+
+/* ---------- notes ---------- */
+
+.note-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.note-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.2rem 0.8rem; background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--red); border-radius: var(--radius-sm); }
+.note-card[data-status="printed"] { border-top-color: var(--line); }
+.note-message { font: 500 1.08rem/1.75 var(--font-hand); color: var(--ink); white-space: pre-wrap; }
+.note-from { font-weight: 600; }
+.note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-top: auto; font-size: 0.84rem; color: var(--ink-soft); }
+.note-tools { display: flex; justify-content: flex-end; gap: 0.3rem; margin-top: 0.2rem; border-top: 1.5px dashed var(--line); padding-top: 0.4rem; }
+
+.tool { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0 0.7rem; background: none; border: 0; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); transition: background-color var(--dur-fast), color var(--dur-fast); }
+.tool:hover { background: var(--paper-deep); color: var(--ink); }
+.tool-danger:hover, .tool-danger[data-armed="true"] { background: var(--red-wash); color: var(--red-dark); }
+.tool:disabled { opacity: 0.35; background: none; cursor: default; }
+
+/* An empty list shows one of the shop's mascots instead of a blank space. */
+.empty { grid-column: 1 / -1; display: grid; justify-items: center; gap: 0.2rem; padding: 2rem 1.5rem; text-align: center; color: var(--ink-soft); border: 2px dashed var(--line); border-radius: var(--radius); }
+.empty strong { display: block; font: 700 1.25rem/1.5 var(--font-display); color: var(--ink); }
+.empty-mascot { width: 7.5rem; height: 7.5rem; margin-bottom: 0.3rem; object-fit: contain; }
+#moreNotes { display: flex; margin: 1.5rem auto 0; }
+.print-title { display: none; }
+
+/* Bulk delete sits apart, at the end of the printed list. */
+.bulk-zone { display: flex; justify-content: center; margin-top: 2rem; padding-top: 1rem; border-top: 1.5px dashed var(--line); }
+#noteOffsetFold { max-width: 32rem; margin-top: 2.5rem; }
+
+/* ---------- donations and photos ---------- */
+
+.row-list li { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 0; border-bottom: 1.5px dashed var(--line); font-variant-numeric: tabular-nums; }
+.row-amount { font-weight: 600; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; }
+.photo-grid li { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.5rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); font-size: 0.86rem; }
+.photo-grid img, .photo-preview img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--red-wash); }
+.photo-preview { margin-top: 0.7rem; }
+.row-list li.empty, .photo-grid li.empty { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 0.2rem; padding: 2rem 1.5rem; font-size: 1rem; background: none; border: 2px dashed var(--line); border-radius: var(--radius); }
+.photo-grid .empty-mascot { width: 7.5rem; aspect-ratio: 1; object-fit: contain; background: none; }
+
+.goal-card { display: grid; gap: 0.15rem; margin-bottom: 1.5rem; padding: 1rem 1.2rem 1.1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
+.goal-total { font: 700 1.25rem/1.45 var(--font-display); }
+.goal-card progress { width: 100%; height: 0.8rem; margin-top: 0.45rem; appearance: none; border: 0; border-radius: 999px; background: var(--paper-deep); overflow: hidden; }
+.goal-card progress::-webkit-progress-bar { background: var(--paper-deep); border-radius: 999px; }
+.goal-card progress::-webkit-progress-value { background: var(--red); border-radius: 999px; }
+.goal-card progress::-moz-progress-bar { background: var(--red); border-radius: 999px; }
+#fundGoalFold { margin-top: 1.75rem; }
+
+/* ---------- folds: parts filled in once, and the optional English ---------- */
+
+.fold-list { display: grid; gap: 0.75rem; }
+.fold { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
+.fold[open] { border-color: var(--cookie); }
+.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 3.5rem; padding: 0.5rem 0.9rem 0.5rem 1.1rem; list-style: none; cursor: pointer; border-radius: calc(var(--radius-sm) - 2px); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { background: var(--paper); }
+.fold-title { flex: 1 1 auto; min-width: 0; font: 700 1.1rem/1.4 var(--font-display); color: var(--ink); }
+.fold-small .fold-title { font: 600 1rem/1.4 var(--font-body); }
+.fold-state { flex: none; padding: 0.05rem 0.65rem; font-size: 0.8rem; font-weight: 600; line-height: 1.6; white-space: nowrap; color: #74461a; background: var(--cookie-wash); border-radius: 999px; }
+.fold-state[data-filled="true"] { color: var(--ok); background: var(--ok-wash); }
+.fold-state:empty { display: none; }
+.fold-chevron { display: inline-flex; flex: none; color: var(--ink-soft); }
+.fold-chevron .icon, .fold-en > summary .icon { transition: transform var(--dur-fast); }
+.fold[open] > summary .fold-chevron .icon, .fold-en[open] > summary .icon { transform: rotate(180deg); }
+.fold-body { display: grid; padding: 0.2rem 1.1rem 1.2rem; border-top: 1.5px dashed var(--line); }
+.fold-body > .fine:first-child { margin-top: 0.8rem; }
+.fold-body .btn { justify-self: start; margin-top: 1rem; }
+
+.fold-en { margin-top: 0.6rem; }
+.fold-en > summary { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.2rem 0.6rem; margin-left: -0.6rem; font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); list-style: none; cursor: pointer; border-radius: var(--radius-sm); }
+.fold-en > summary::-webkit-details-marker { display: none; }
+.fold-en > summary:hover { background: var(--paper-deep); color: var(--ink); }
+.fold-en > summary .icon { flex: none; }
+.fold-en > summary > span:not(.fold-state) { min-width: 0; }
+.fold-en[open] { padding: 0 0 0.4rem 0.9rem; border-left: 3px solid var(--line); }
+.fold-en[open] > summary { margin-left: -1.5rem; }
+
+/* ---------- menu, shop details and page wording editors ---------- */
+
+.editor { display: grid; gap: 1.1rem; max-width: 50rem; }
+.editor-head h2 { margin-bottom: 0.2rem; font-size: 1.5rem; }
+.editor-intro { max-width: 42rem; color: var(--ink-soft); }
+.add-row { justify-self: start; }
+.field-grid { display: grid; gap: 0 1rem; }
+@media (min-width: 40rem) { .field-grid { grid-template-columns: 1fr 1fr; } }
+textarea.input { line-height: 1.6; resize: vertical; field-sizing: content; max-height: 20rem; }
+select.input { font: inherit; font-size: 1rem; }
+#shopForm textarea.input { min-height: 7rem; }
+.input[aria-invalid="true"] { border-color: var(--red-dark); box-shadow: 0 0 0 3px var(--red-wash); }
+
+.repeat-list { display: grid; gap: 0.9rem; margin: 0.4rem 0; counter-reset: row; }
+.repeat-list:empty { display: none; }
+.repeat-row { display: grid; gap: 0.3rem; padding: 0.8rem 1rem 0.5rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); counter-increment: row; }
+.fold .repeat-row { background: var(--paper); border-style: dashed; border-color: var(--cookie-deep); }
+.row-title { font-weight: 600; }
+.row-title::after { content: " " counter(row); }
+.row-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; margin-top: 0.4rem; padding-top: 0.3rem; border-top: 1.5px dashed var(--line); }
+
+/* A menu item folds to one line: number, name and price, and the sold-out box. */
+.row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; }
+.row-summary { flex: 1 1 8rem; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.row-head .check { margin-left: auto; }
+.menu-row:has([data-field="soldOut"]:checked) .row-summary { color: var(--grey); }
+/* Ticked, the box reads as the grey "หมดชั่วคราว" label that status has everywhere. */
+.menu-row .check:has(:checked) { padding: 0 0.85rem 0 0.6rem; color: var(--grey); background: var(--grey-wash); border-radius: 999px; }
+.row-body { display: grid; gap: 0.3rem; }
+.row-body > summary { display: inline-flex; align-items: center; gap: 0.4rem; justify-self: start; min-height: 2.75rem; padding: 0 0.6rem; margin-left: -0.6rem; font-weight: 600; color: var(--red-ink); border-radius: var(--radius-sm); cursor: pointer; list-style: none; }
+.row-body > summary::-webkit-details-marker { display: none; }
+.row-body > summary:hover { background: var(--paper-deep); }
+.row-body > summary .icon { transition: transform var(--dur-fast); }
+.row-body[open] > summary .icon { transform: rotate(180deg); }
+
+.photo-field { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-block: 0.5rem; }
+.photo-field-preview { display: grid; place-items: center; flex: none; width: 5.5rem; height: 5.5rem; padding: 0.3rem; overflow: hidden; font-size: 0.8rem; line-height: 1.4; text-align: center; color: var(--ink-soft); background: var(--paper-deep); border: 2px solid var(--ink); border-radius: var(--radius-sm); cursor: pointer; }
+.photo-field-preview:has(img) { padding: 0; }
+.photo-field-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-field-controls { display: grid; justify-items: start; flex: 1 1 14rem; min-width: 0; }
+.photo-field-controls .field-label { margin-bottom: 0.3rem; }
+.photo-field-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.admin .photo-pick { margin-top: 0; cursor: pointer; }
+.photo-pick:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.photo-field-controls .fine { margin-top: 0.3rem; }
+
+.check { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 600; cursor: pointer; }
+.check input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--red-ink); }
+
+.advanced-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; padding: 0.5rem 1.1rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; border: 1.5px dashed var(--cookie); border-radius: var(--radius-sm); transition: background-color var(--dur-fast), color var(--dur-fast); }
+.advanced-link:hover { color: var(--ink); background: var(--paper-deep); }
+.back-link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0 0.6rem; margin: 0 0 0.5rem -0.6rem; font-weight: 600; color: var(--red-ink); text-decoration: none; border-radius: var(--radius-sm); }
+.back-link:hover { background: var(--paper-deep); }
+
+/* The save bar sits at the end of the form. Only unsaved edits make it follow
+   the screen, and then the page keeps room above it so it never hides the
+   field being typed in. */
+.save-bar { position: static; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem 1rem; padding: 0.7rem 0.8rem 0.7rem 1rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
+.save-bar[data-dirty="true"] { position: sticky; bottom: max(0.75rem, env(safe-area-inset-bottom)); background: var(--red-wash); border: 2px solid var(--red-ink); box-shadow: 0 8px 24px rgba(58, 38, 25, 0.14); }
+.save-bar[data-dirty="true"] .save-status { font-weight: 600; color: var(--red-dark); }
+.save-bar .btn { flex: none; margin: 0; }
+.save-status { flex: 1 1 9rem; min-width: 0; margin-right: auto; }
+.save-bar .error { flex-basis: 100%; margin: 0; }
+html:has(.panel:not([hidden]) .save-bar[data-dirty="true"]) { scroll-padding-bottom: var(--save-bar-room); }
+@media (max-width: 47.99rem) {
+  .save-bar[data-dirty="true"] { bottom: calc(var(--tabbar) + 0.5rem); }
+  .save-status { flex-basis: 6rem; }
+  html:has(.panel:not([hidden]) .save-bar[data-dirty="true"]) { scroll-padding-bottom: calc(var(--tabbar) + var(--save-bar-room)); }
+}
+
+.text-tools { display: grid; gap: 0.35rem; }
+.text-tools h2 { font-size: 1.5rem; }
+.text-tools .editor-intro { margin-bottom: 0.4rem; }
+.text-groups { display: grid; gap: 1.75rem; margin-bottom: 1.25rem; }
+.text-group { display: grid; gap: 0.75rem; }
+.text-group h3 { padding-bottom: 0.3rem; font: 700 1.15rem / 1.5 var(--font-display); border-bottom: 1.5px dashed var(--line); }
+.text-item { display: grid; gap: 0 1rem; padding: 0.4rem 1rem 0.6rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
+@media (min-width: 40rem) { .text-item { grid-template-columns: 1fr 1fr; } }
+.text-item[data-changed="true"] { border-color: var(--red-ink); border-left-width: 6px; }
+.text-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; grid-column: 1 / -1; }
+.text-meta .fine { margin: 0.35rem 0 0; }
+.text-meta .tool { margin-left: auto; }
+.text-item textarea.input { min-height: 2.9rem; }
+.text-item[hidden], .text-group[hidden] { display: none; }
+#textNoMatch { margin-bottom: 1.25rem; }
+
+/* ---------- toast and the confirm sheet ---------- */
+
+.toast { position: fixed; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 0.9rem; width: max-content; max-width: min(30rem, 100% - 2rem); padding: 0.75rem 1.25rem; color: var(--card); background: var(--ink); border: 2px solid var(--card); border-radius: 999px; transform: translateX(-50%); animation: toast-in var(--dur) var(--ease); }
+.toast[data-kind="error"] { background: var(--red-dark); }
+.toast-action { flex: none; min-height: 2.5rem; margin: -0.4rem -0.7rem -0.4rem 0; padding: 0 1rem; font-weight: 700; color: var(--ink); background: var(--red); border: 2px solid var(--card); border-radius: 999px; }
+.toast-action:hover { background: var(--red-wash); }
+.toast-action:focus-visible { outline: 3px solid var(--card); outline-offset: 2px; }
+@media (max-width: 47.99rem) { .toast { bottom: calc(var(--tabbar) + 0.75rem); } }
+/* A message never covers the save button of a form with unsaved edits. */
+html:has(.panel:not([hidden]) .save-bar[data-dirty="true"]) .toast { bottom: calc(var(--tabbar, 0px) + var(--save-bar-room) + 0.25rem); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+.confirm-sheet { width: min(27rem, 100% - 2rem); }
+.confirm-sheet h2 { padding-right: 0; margin-bottom: 0.5rem; font-size: 1.4rem; }
+.confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: 1.5rem; }
+.admin .btn-danger, .admin .btn-danger:hover { color: var(--card); background: var(--red-dark); }
+@media (max-width: 34rem) { .confirm-sheet { width: 100%; } .confirm-actions .btn { flex: 1 1 100%; } }
+
+/* ---------- printing the notes ---------- */
+
+@media print {
+  .site-header, .tabs, .panel-bar, .note-tools, .toast, #moreNotes, .bulk-zone, .fold, .panel:not(#panel-notes), dialog { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .admin-main { width: 100%; padding: 0 !important; }
+  .panel { padding: 0; }
+  .print-title { display: block; margin-bottom: 8mm; font-size: 14pt; }
+  .note-list { grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .note-card { break-inside: avoid; box-shadow: none; border: 0.4mm solid #999; border-top: 1.2mm solid #3a2619; }
+  .note-message { color: #000; }
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>หลังบ้าน | Chip City</title>
+<meta name="theme-color" content="#FFF8EA">
+<link rel="icon" href="images/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Mali:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="content.js" defer></script>
+<script src="common.js" defer></script>
+<script src="admin-content.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+<!-- Keep the explicit body start and end tags (local preview servers rely on them). -->
+<body class="admin">
+
+<header class="site-header admin-header">
+  <div class="wrap admin-header-row">
+    <a class="brand" href="index.html" aria-label="กลับไปหน้าเว็บ Chip City">
+      <img class="brand-mark" src="images/logo.webp" width="44" height="44" alt="">
+      <span class="brand-name">Chip City</span>
+    </a>
+    <span class="tag">หลังบ้าน</span>
+    <div class="header-tools">
+      <a class="btn-text" href="index.html">ดูหน้าเว็บ</a>
+      <button class="btn btn-ghost btn-small" type="button" id="logoutButton" hidden>ออกจากระบบ</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap admin-main" id="main">
+
+  <p class="fine" id="bootMessage">กำลังตรวจสอบ…</p>
+
+  <!-- ============ SIGN IN ============ -->
+  <section class="login-card" id="loginView" aria-labelledby="loginTitle" hidden>
+    <img class="login-mascot" src="images/mascot.webp" width="96" height="96" alt="">
+    <h1 id="loginTitle">สำหรับเจ้าของร้าน</h1>
+    <p class="fine">ใส่รหัสผ่านเพื่ออ่านโน้ต บันทึกการโอน จัดการรูป และแก้ข้อมูลบนหน้าเว็บ</p>
+    <form id="loginForm" novalidate>
+      <label class="field-label" for="loginPassword">รหัสผ่าน</label>
+      <input class="input" id="loginPassword" type="password" autocomplete="current-password" required aria-describedby="loginError">
+      <p class="error" id="loginError" role="alert" hidden></p>
+      <button class="btn" type="submit" id="loginSubmit">เข้าสู่ระบบ</button>
+    </form>
+  </section>
+
+  <!-- ============ PANEL ============ -->
+  <div id="panelView" hidden>
+    <!-- Grouped by the owner's jobs. On a phone this strip moves to the bottom edge, in reach of a thumb. -->
+    <div class="tabs" role="tablist" aria-label="ส่วนจัดการ">
+      <button class="tab" role="tab" type="button" id="tab-notes" aria-controls="panel-notes" aria-selected="true"><span data-icon="envelope"></span><span>โน้ต</span><span class="badge" id="newNotesBadge" hidden></span></button>
+      <button class="tab" role="tab" type="button" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1"><span data-icon="cookie"></span><span>เมนู</span></button>
+      <button class="tab" role="tab" type="button" id="tab-fund" aria-controls="panel-fund" aria-selected="false" tabindex="-1"><span data-icon="heart"></span><span>เงินโอน</span></button>
+      <button class="tab" role="tab" type="button" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1"><span data-icon="camera"></span><span>รูป</span></button>
+      <button class="tab" role="tab" type="button" id="tab-shop" aria-controls="panel-shop" aria-selected="false" tabindex="-1"><span data-icon="shop"></span><span>ร้าน</span></button>
+    </div>
+
+    <!-- notes -->
+    <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0">
+      <div class="panel-bar">
+        <div class="segmented" role="group" aria-label="กรองโน้ต">
+          <button type="button" data-note-filter="new" aria-pressed="true">ยังไม่พิมพ์ <span id="countNew">0</span></button>
+          <button type="button" data-note-filter="printed" aria-pressed="false">พิมพ์แล้ว <span id="countPrinted">0</span></button>
+          <button type="button" data-note-filter="all" aria-pressed="false">ทั้งหมด</button>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-small" type="button" id="printNotes"><span data-icon="printer"></span><span id="printLabel">พิมพ์โน้ตที่แสดง</span></button>
+          <button class="btn btn-ghost btn-small" type="button" id="markPrinted"><span data-icon="check"></span>พิมพ์เสร็จแล้ว ย้ายไปพิมพ์แล้ว</button>
+        </div>
+      </div>
+      <h2 class="print-title">โน้ตถึงน้อง จากลูกค้า Chip City</h2>
+      <ul class="note-list" id="noteList"></ul>
+      <button class="btn btn-ghost" type="button" id="moreNotes" hidden>ดูเพิ่ม</button>
+
+      <!-- Clearing printed notes in bulk sits at the end of the printed list, away from the print button. -->
+      <div class="bulk-zone" id="bulkZone" hidden>
+        <button class="tool tool-danger" type="button" id="deleteShown"><span data-icon="trash"></span><span id="deleteShownLabel">ลบโน้ตที่พิมพ์แล้ว</span></button>
+      </div>
+
+      <details class="fold fold-small" id="noteOffsetFold">
+        <summary><span class="fold-title">โน้ตที่เขียนบนกระดาษ</span><span class="fold-state" id="noteOffsetState"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+        <form class="fold-body" id="noteOffsetForm" novalidate>
+          <label class="field-label" for="settingNoteOffset">โน้ตกระดาษทั้งหมดกี่ใบ</label>
+          <input class="input input-short" id="settingNoteOffset" type="number" inputmode="numeric" min="0" step="1" required aria-describedby="noteOffsetHint">
+          <p class="fine" id="noteOffsetHint">เช่น โน้ตที่ลูกค้าเขียนด้วยมือที่ร้าน ใส่ยอดรวมทั้งหมด หน้าเว็บจะบวกเลขนี้กับโน้ตที่เขียนผ่านเว็บ</p>
+          <p class="error" id="noteOffsetError" role="alert" hidden></p>
+          <button class="btn btn-small" type="submit">บันทึกจำนวนโน้ต</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- menu: filled in by admin-content.js -->
+    <section class="panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" hidden>
+      <form class="editor" id="menuForm" novalidate>
+        <div class="editor-head">
+          <h2>เมนูคุกกี้</h2>
+          <p class="editor-intro">ของหมดให้ติ๊ก "หมดชั่วคราว" แล้วกดบันทึก เมนูยังอยู่บนหน้าเว็บพร้อมป้ายบอก กด "แก้รูป ชื่อ ราคา หรือเอาออก" เพื่อแก้แต่ละเมนู ใส่ได้ถึง 30 รายการ</p>
+        </div>
+        <ol class="repeat-list" id="menuList"></ol>
+        <div class="empty" id="menuEmpty" hidden>
+          <img class="empty-mascot" src="images/mascot-wave.webp" width="640" height="640" alt="">
+          <strong>ยังไม่มีเมนู</strong>
+          กด "เพิ่มเมนู" แล้วใส่ชื่อคุกกี้ตัวแรก
+        </div>
+        <button class="btn btn-ghost btn-small add-row" type="button" id="addMenuItem"><span data-icon="plus"></span>เพิ่มเมนู</button>
+        <div class="save-bar" data-dirty="false">
+          <p class="fine save-status" id="menuStatus" aria-live="polite"></p>
+          <button class="btn" type="submit">บันทึกเมนู</button>
+          <p class="error" id="menuError" role="alert" hidden></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- fund -->
+    <section class="panel" id="panel-fund" role="tabpanel" aria-labelledby="tab-fund" tabindex="0" hidden>
+      <div class="goal-card">
+        <p class="goal-total" id="fundTotal"></p>
+        <p class="fine" id="fundGoalText"></p>
+        <progress id="fundProgress" max="100" value="0" aria-labelledby="fundGoalText" hidden></progress>
+      </div>
+      <div class="panel-grid">
+        <form class="form-card" id="donationForm" novalidate>
+          <h2>บันทึกการโอนเงิน</h2>
+          <label class="field-label" for="donationDate">วันที่โอน</label>
+          <input class="input" id="donationDate" name="date" type="date" required aria-describedby="donationDateBE">
+          <p class="fine date-be" id="donationDateBE"></p>
+          <label class="field-label" for="donationAmount">จำนวนเงิน (บาท)</label>
+          <input class="input" id="donationAmount" name="amount" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="1500" required>
+          <label class="field-label" for="donationProof">สลิปการโอน (ไม่ใส่ก็ได้)</label>
+          <div class="file-pick">
+            <label class="btn btn-ghost btn-small photo-pick"><input class="sr-only" id="donationProof" type="file" accept="image/*" aria-describedby="donationProofName"><span data-icon="camera"></span>เลือกรูปสลิป</label>
+            <span class="fine file-name" id="donationProofName">ยังไม่ได้เลือก</span>
+          </div>
+          <p class="fine">คนอื่นไม่เห็นสลิป หน้าเว็บบอกแค่วันที่ ยอดเงิน และคำว่า "มีสลิป"</p>
+          <p class="fine">ลืมแนบสลิป? ลบรายการนั้นแล้วบันทึกใหม่พร้อมสลิป</p>
+          <p class="error" id="donationError" role="alert" hidden></p>
+          <button class="btn" type="submit"><span data-icon="plus"></span>บันทึกการโอน</button>
+        </form>
+        <div>
+          <h2>รายการที่บันทึกแล้ว</h2>
+          <ul class="row-list" id="donationList"></ul>
+          <details class="fold fold-small" id="fundGoalFold">
+            <summary><span class="fold-title">เป้ายอดโอน</span><span class="fold-state" id="fundGoalState"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+            <form class="fold-body" id="fundGoalForm" novalidate>
+              <label class="field-label" for="settingFundGoal">เป้ายอดโอนให้บ้านเด็ก (บาท)</label>
+              <input class="input input-short" id="settingFundGoal" type="number" inputmode="numeric" min="0" step="1" required aria-describedby="settingFundGoalHint">
+              <p class="fine" id="settingFundGoalHint">ใส่ 0 ถ้ายังไม่มีเป้า หน้าเว็บจะไม่แสดงแถบเป้า</p>
+              <p class="error" id="fundGoalError" role="alert" hidden></p>
+              <button class="btn btn-small" type="submit">บันทึกเป้า</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- photos -->
+    <section class="panel" id="panel-photos" role="tabpanel" aria-labelledby="tab-photos" tabindex="0" hidden>
+      <div class="panel-grid">
+        <form class="form-card" id="photoForm" novalidate>
+          <h2>เพิ่มรูปจากวันที่เอาคุกกี้ไปให้น้อง</h2>
+          <label class="field-label" for="photoFile">รูปภาพ</label>
+          <div class="file-pick">
+            <label class="btn btn-ghost btn-small photo-pick"><input class="sr-only" id="photoFile" type="file" accept="image/*" required aria-describedby="photoFileName"><span data-icon="camera"></span>เลือกรูป</label>
+            <span class="fine file-name" id="photoFileName">ยังไม่ได้เลือก</span>
+          </div>
+          <div class="photo-preview" id="photoPreview" hidden></div>
+          <label class="field-label" for="photoDate">วันที่ถ่าย</label>
+          <input class="input" id="photoDate" type="date" required aria-describedby="photoDateBE">
+          <p class="fine date-be" id="photoDateBE"></p>
+          <label class="field-label" for="photoCaptionTh">คำบรรยาย (ไม่ใส่ก็ได้)</label>
+          <input class="input" id="photoCaptionTh" type="text" maxlength="120" placeholder="เช่น ไปส่งคุกกี้และโน้ต">
+          <details class="fold-en">
+            <summary><span data-icon="chevron"></span><span>ภาษาอังกฤษ (ไม่ใส่ก็ได้)</span><span class="fold-state"></span></summary>
+            <label class="field-label" for="photoCaptionEn">คำบรรยายภาษาอังกฤษ</label>
+            <input class="input" id="photoCaptionEn" type="text" maxlength="120" placeholder="e.g. Dropping off cookies and notes" lang="en">
+          </details>
+          <p class="fine">ลงรูปที่เห็นหน้าเด็กได้เฉพาะเมื่อมีหนังสืออนุญาตจากบ้านเด็กแล้วเท่านั้น</p>
+          <p class="error" id="photoError" role="alert" hidden></p>
+          <button class="btn" type="submit"><span data-icon="plus"></span>เพิ่มรูป</button>
+        </form>
+        <div>
+          <h2>รูปที่ลงแล้ว</h2>
+          <ul class="photo-grid" id="photoList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- shop details: filled in by admin-content.js. Each part folds and says whether it is filled in. -->
+    <section class="panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" tabindex="0" hidden>
+      <form class="editor" id="shopForm" novalidate>
+        <div class="editor-head">
+          <h2>ข้อมูลร้าน</h2>
+          <p class="editor-intro">กดหัวข้อเพื่อเปิดแก้ กดบันทึกแล้วขึ้นหน้าเว็บทันที ช่องไหนเว้นว่าง หน้าเว็บจะไม่แสดงส่วนนั้น ช่องภาษาอังกฤษที่เว้นว่าง หน้าเว็บจะใช้ภาษาไทยแทน</p>
+        </div>
+
+        <div class="fold-list">
+          <details class="fold" data-count-list="#socialList" data-count-unit="ช่องทาง">
+            <summary><span class="fold-title">ช่องทางติดต่อร้าน</span><span class="fold-state"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+            <div class="fold-body">
+              <p class="fine">แสดงในส่วน "อยากกินคุกกี้ไหม" และท้ายเว็บ ใส่ได้ถึง 8 ช่องทาง</p>
+              <ol class="repeat-list" id="socialList"></ol>
+              <button class="btn btn-ghost btn-small add-row" type="button" id="addSocial"><span data-icon="plus"></span>เพิ่มช่องทาง</button>
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary><span class="fold-title">วิธีสั่งคุกกี้</span><span class="fold-state"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+            <div class="fold-body">
+              <label class="field-label" for="orderStepsTh">ทักช่องทางไหน จ่ายเงินยังไง ส่งที่ไหนได้บ้าง</label>
+              <textarea class="input" id="orderStepsTh" rows="4" maxlength="800" aria-describedby="orderStepsHint"></textarea>
+              <p class="fine" id="orderStepsHint">กด Enter ขึ้นบรรทัดใหม่ได้</p>
+              <details class="fold-en">
+                <summary><span data-icon="chevron"></span><span>ภาษาอังกฤษ (ไม่ใส่ก็ได้)</span><span class="fold-state"></span></summary>
+                <label class="field-label" for="orderStepsEn">วิธีสั่งคุกกี้ (English)</label>
+                <textarea class="input" id="orderStepsEn" rows="4" maxlength="800" lang="en"></textarea>
+              </details>
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary><span class="fold-title">แบ่งกำไรให้บ้านเด็ก</span><span class="fold-state"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+            <div class="fold-body">
+              <label class="field-label" for="shareRuleTh">แบ่งกี่เปอร์เซ็นต์ หรือกี่บาทต่อกล่อง</label>
+              <input class="input" id="shareRuleTh" type="text" maxlength="300" aria-describedby="shareRuleHint">
+              <p class="fine" id="shareRuleHint">แสดงใต้ขั้นตอนแรกของ "เงินกับโน้ตไปไหนบ้าง"</p>
+              <details class="fold-en">
+                <summary><span data-icon="chevron"></span><span>ภาษาอังกฤษ (ไม่ใส่ก็ได้)</span><span class="fold-state"></span></summary>
+                <label class="field-label" for="shareRuleEn">แบ่งกำไร (English)</label>
+                <input class="input" id="shareRuleEn" type="text" maxlength="300" lang="en">
+              </details>
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary><span class="fold-title">คนทำร้าน</span><span class="fold-state"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+            <div class="fold-body">
+              <label class="field-label" for="ownerName">ชื่อที่จะแสดง</label>
+              <input class="input" id="ownerName" type="text" maxlength="60">
+              <div id="ownerPhotoSlot"></div>
+              <label class="field-label" for="ownerStoryTh">ทำไมถึงเริ่มทำร้านนี้</label>
+              <textarea class="input" id="ownerStoryTh" rows="5" maxlength="1200"></textarea>
+              <details class="fold-en">
+                <summary><span data-icon="chevron"></span><span>ภาษาอังกฤษ (ไม่ใส่ก็ได้)</span><span class="fold-state"></span></summary>
+                <label class="field-label" for="ownerStoryEn">ทำไมถึงเริ่มทำร้านนี้ (English)</label>
+                <textarea class="input" id="ownerStoryEn" rows="5" maxlength="1200" lang="en"></textarea>
+              </details>
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary><span class="fold-title">บ้านเด็ก</span><span class="fold-state"></span><span class="fold-chevron" data-icon="chevron"></span></summary>
+            <div class="fold-body">
+              <p class="fine">ลงชื่อและข้อมูลได้เมื่อบ้านเด็กอนุญาตแล้วเท่านั้น</p>
+              <label class="field-label" for="settingOrphanageTh">ชื่อบ้านเด็ก</label>
+              <input class="input" id="settingOrphanageTh" type="text" maxlength="80" placeholder="เว้นว่างได้ถ้ายังไม่พร้อมเปิดเผยชื่อ">
+              <label class="field-label" for="homeAboutTh">อยู่ที่ไหน ดูแลเด็กอายุเท่าไหร่</label>
+              <textarea class="input" id="homeAboutTh" rows="4" maxlength="1200"></textarea>
+              <label class="field-label" for="homeUrl">ลิงก์ของบ้านเด็ก (ไม่ใส่ก็ได้)</label>
+              <input class="input" id="homeUrl" type="url" inputmode="url" maxlength="300" placeholder="https://" spellcheck="false">
+              <details class="fold-en">
+                <summary><span data-icon="chevron"></span><span>ภาษาอังกฤษ (ไม่ใส่ก็ได้)</span><span class="fold-state"></span></summary>
+                <label class="field-label" for="settingOrphanageEn">ชื่อบ้านเด็ก (English)</label>
+                <input class="input" id="settingOrphanageEn" type="text" maxlength="80" lang="en">
+                <label class="field-label" for="homeAboutEn">อยู่ที่ไหน ดูแลเด็กอายุเท่าไหร่ (English)</label>
+                <textarea class="input" id="homeAboutEn" rows="4" maxlength="1200" lang="en"></textarea>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <a class="advanced-link" id="openText" href="#text"><span>แก้คำบนหน้าเว็บ (ขั้นสูง)</span><span data-icon="next"></span></a>
+
+        <div class="save-bar" data-dirty="false">
+          <p class="fine save-status" id="shopStatus" aria-live="polite"></p>
+          <button class="btn" type="submit">บันทึกข้อมูลร้าน</button>
+          <p class="error" id="shopError" role="alert" hidden></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- page wording, opened from the shop tab: filled in by admin-content.js -->
+    <section class="panel" id="panel-text" role="region" aria-labelledby="textTitle" tabindex="0" hidden>
+      <a class="back-link" href="#shop"><span data-icon="prev"></span>กลับไปหน้าร้าน</a>
+      <div class="editor">
+        <div class="text-tools">
+          <h2 id="textTitle" tabindex="-1">แก้คำบนหน้าเว็บ</h2>
+          <p class="editor-intro">ทุกประโยคบนหน้าเว็บอยู่ที่นี่ แก้แล้วกดบันทึก ถ้าลบจนช่องว่าง หน้าเว็บจะใช้ข้อความเดิม คำในวงเล็บปีกกา เช่น {count} ต้องเก็บไว้ เพราะเป็นที่ใส่ตัวเลขหรือชื่อ</p>
+          <label class="field-label" for="textSearch">ค้นหาข้อความ</label>
+          <input class="input" id="textSearch" type="search" placeholder="พิมพ์คำที่เห็นบนหน้าเว็บ เช่น เขียนโน้ต">
+          <label class="check"><input type="checkbox" id="textChangedOnly">แสดงเฉพาะข้อความที่แก้แล้ว</label>
+        </div>
+        <form id="textForm" novalidate>
+          <div class="text-groups" id="textGroups"></div>
+          <div class="empty" id="textNoMatch" hidden>
+            <img class="empty-mascot" src="images/lost.webp" width="400" height="400" alt="">
+            <strong>ไม่เจอข้อความที่ค้นหา</strong>
+            ลองคำที่สั้นลง หรือคำอื่นที่เห็นบนหน้าเว็บ
+          </div>
+          <div class="save-bar" data-dirty="false">
+            <p class="fine save-status" id="textStatus" aria-live="polite"></p>
+            <button class="btn" type="submit">บันทึกข้อความ</button>
+            <p class="error" id="textError" role="alert" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Asked before anything is deleted that cannot be brought back. -->
+<dialog class="sheet confirm-sheet" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmDetail">
+  <form method="dialog">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmDetail"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" value="cancel" autofocus>ยกเลิก</button>
+      <button class="btn btn-danger" value="confirm" id="confirmOk"></button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chip City | กินคุกกี้ แล้วฝากโน้ตถึงน้องที่บ้านเด็ก</title>
+<meta name="description" content="ร้านคุกกี้ Chip City แบ่งกำไรส่วนหนึ่งให้บ้านเด็ก เขียนโน้ตถึงน้องได้ที่นี่โดยไม่ต้องซื้อ และดูได้ว่าร้านโอนไปแล้วเท่าไหร่">
+<meta name="theme-color" content="#FFF8EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chip City | กินคุกกี้ แล้วฝากโน้ตถึงน้องที่บ้านเด็ก">
+<meta property="og:description" content="เขียนโน้ตถึงน้องได้โดยไม่ต้องซื้อ และดูได้ว่าร้านโอนให้บ้านเด็กไปแล้วเท่าไหร่">
+<!-- Social preview: LINE and Facebook need the full address. If the shop moves
+     to its own domain, change it here too. -->
+<meta property="og:image" content="https://chipcity.syntheix.cloud/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Mali:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="content.js" defer></script>
+<script src="common.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<!-- Keep the explicit body start and end tags: local preview servers such as
+     VS Code Live Server insert their reload script just before the end tag. -->
+<body>
+
+<a class="skip" href="#main" data-i18n="common.skip">ข้ามไปที่เนื้อหา</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Chip City หน้าแรก" data-i18n-attr="aria-label:nav.home">
+      <img class="brand-mark brand-mark-wide" src="images/logo.webp" width="40" height="40" alt="">
+      <span class="brand-name">Chip City</span>
+    </a>
+    <nav class="nav" aria-label="เมนูหลัก" data-i18n-attr="aria-label:nav.main">
+      <a href="#order" data-i18n="nav.order">คุกกี้</a>
+      <a href="#letter" data-i18n="nav.letter">เงินกับโน้ตไปไหน</a>
+      <a href="#jars" data-i18n="nav.jars">ยอดโอน</a>
+      <a href="#photos" data-i18n="nav.photos">รูป</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="เปลี่ยนภาษา" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang-option="th" aria-pressed="true" lang="th">ไทย</button>
+        <button type="button" data-lang-option="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="btn btn-small" type="button" data-open-note data-i18n="nav.write">เขียนโน้ต</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO: the mascot takes your note ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="heroTitle">
+        <span data-i18n="hero.titleA">กินคุกกี้</span>
+        <span data-i18n="hero.titleB">แล้วฝากโน้ตถึงน้องหน่อย</span>
+      </h1>
+      <p class="lead" data-i18n="hero.lead">Chip City ขายคุกกี้ แล้วแบ่งกำไรส่วน&#8288;หนึ่งให้บ้าน&#8288;เด็กที่เราสนับสนุน ส่วนโน้ต ใครก็เขียน&#8288;ได้ ไม่&#8288;ต้อง&#8288;ซื้อ</p>
+      <div class="actions">
+        <button class="btn" type="button" data-open-note data-i18n="hero.cta">เขียนโน้ตถึงน้อง</button>
+        <a class="btn btn-ghost" href="#order" data-i18n="hero.shop">ดูคุกกี้</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <p class="bubble">
+        <span data-i18n="bubble.line1">ฝากโน้ตมาได้เลยน้า</span>
+        <span data-i18n="bubble.line2">เดี๋ยวเอาไปส่งให้เอง</span>
+      </p>
+      <div class="iris">
+        <picture>
+          <source srcset="images/mascot.webp" media="(prefers-reduced-motion: reduce)">
+          <img class="mascot" src="images/mascot-wave.webp" width="320" height="320" alt="มาสคอตคุกกี้ของ Chip City โบกมือทักทาย" data-i18n-attr="alt:hero.mascotAlt">
+        </picture>
+      </div>
+      <p class="tally" id="tally"></p>
+      <p class="sample-tag" data-sample hidden data-i18n="common.sample">ตัวเลขตัวอย่าง ยังไม่ใช่ของจริง</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER: where to get the cookies ============ -->
+<section class="order" id="order" aria-labelledby="orderTitle">
+  <div class="wrap">
+    <div class="order-row">
+      <div class="order-head">
+        <h2 id="orderTitle" data-i18n="order.title">อยากกินคุกกี้ไหม</h2>
+        <p data-i18n="order.body">ดูคุกกี้แล้วทักร้านได้ที่</p>
+      </div>
+      <!-- Stands in for cookie photos; style.css hides it once the menu has real items. -->
+      <img class="order-art" src="images/order-phone.webp" width="144" height="144" alt="">
+      <ul class="order-links" id="orderLinks"></ul>
+    </div>
+    <div class="shop-part" id="orderSteps" hidden></div>
+    <div class="shop-part" id="menu" hidden></div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO, AND WHO WE ARE ============ -->
+<section class="section" id="letter" aria-labelledby="letterTitle">
+  <div class="wrap letter-grid">
+    <div class="letter-main">
+      <h2 id="letterTitle" data-i18n="letter.title">เงินกับโน้ตไปไหนบ้าง</h2>
+      <ol class="rules">
+        <li>
+          <img class="rule-art" src="images/step-box.webp" width="96" height="96" alt="" loading="lazy">
+          <div class="rule-text">
+            <p data-i18n="letter.p1">เราขายคุกกี้ ได้กำไรก็แบ่งส่วนหนึ่งให้บ้านเด็กที่เราสนับสนุน</p>
+            <div class="shop-part" id="shareRule" hidden></div>
+          </div>
+        </li>
+        <li>
+          <img class="rule-art" src="images/step-note.webp" width="96" height="96" alt="" loading="lazy">
+          <div class="rule-text"><p data-i18n="letter.p2">โน้ตที่เขียนมา เราอ่านก่อน แล้วพิมพ์ลงกระดาษ เอาไปให้น้องพร้อมคุกกี้</p></div>
+        </li>
+        <li>
+          <img class="rule-art" src="images/step-deliver.webp" width="96" height="96" alt="" loading="lazy">
+          <div class="rule-text"><p data-i18n="letter.p3">โอนเมื่อไหร่ เราลงวันที่กับยอดเงินไว้ในหน้านี้ ไปส่งแล้วก็เอารูปมาลงด้วย</p></div>
+        </li>
+      </ol>
+    </div>
+    <aside class="who" id="who" hidden>
+      <div class="shop-part" id="owner" hidden></div>
+      <div class="shop-part" id="home" hidden></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ THE TWO JARS ============ -->
+<section class="section band" id="jars" aria-labelledby="jarsTitle">
+  <div class="wrap">
+    <h2 id="jarsTitle" data-i18n="jars.title">โน้ตกี่ใบ โอนไปกี่บาท</h2>
+    <p class="section-sub" data-i18n="jars.sub">ใบแรกใส่โน้ต ใบที่สองนับเงินที่โอนไปแล้ว</p>
+
+    <p class="notice" id="loadError" role="alert" hidden>
+      <span data-i18n="common.loadError">โหลดตัวเลขล่าสุดไม่ได้</span>
+      <button class="btn-text" type="button" id="retryLoad" data-i18n="common.retry">ลองอีกครั้ง</button>
+    </p>
+
+    <div class="jars">
+      <article class="jar-col" aria-labelledby="noteJarTitle">
+        <div class="jar-stand">
+          <div class="jar" id="noteJar" role="img" aria-label="โหลแก้วที่มีกระดาษโน้ตพับอยู่ข้างใน" data-i18n-attr="aria-label:noteJar.alt"></div>
+        </div>
+        <div class="jar-info">
+          <h3 id="noteJarTitle" data-i18n="noteJar.title">โหลโน้ต</h3>
+          <p class="big-number"><strong data-stat="notes" aria-live="polite">…</strong><span data-i18n="noteJar.count">ใบที่เขียนมาแล้ว</span></p>
+          <button class="btn" type="button" data-open-note data-i18n="hero.cta">เขียนโน้ตถึงน้อง</button>
+          <p class="fine" data-i18n="noteJar.privacy">โน้ตไม่แสดงบนเว็บ เราอ่านก่อน แล้วพิมพ์ลงกระดาษไปให้น้อง</p>
+        </div>
+      </article>
+
+      <article class="jar-col" aria-labelledby="fundJarTitle">
+        <div class="jar-stand">
+          <div class="jar" id="fundJar" role="img" aria-label="โหลแก้วที่มีเหรียญอยู่ข้างใน" data-i18n-attr="aria-label:fundJar.alt"></div>
+        </div>
+        <div class="jar-info jar-info-fund">
+          <h3 id="fundJarTitle" data-i18n="fundJar.title">โหลเงิน</h3>
+          <p class="big-number"><strong data-stat="fund">…</strong><span data-i18n="fundJar.total">โอนให้บ้านเด็กที่เราสนับสนุนแล้ว</span></p>
+          <div class="goal" id="goal" hidden>
+            <div class="goal-bar" id="goalBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="ความคืบหน้าเทียบกับเป้า" data-i18n-attr="aria-label:fundJar.goalLabel"><span id="goalFill"></span></div>
+            <p class="fine" id="goalText"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- The transfer list sits under both jars, so the two columns end level. -->
+    <p class="fine ledger-none" id="ledgerNone" hidden data-i18n="ledger.empty">ยังไม่มีรายการโอน</p>
+    <div class="receipt" id="receipt" hidden>
+      <h4 data-i18n="ledger.title">รายการโอน</h4>
+      <ul id="ledgerList"></ul>
+      <p class="receipt-total"><span data-i18n="ledger.total">รวม</span><strong data-stat="fund">…</strong></p>
+      <p class="fine receipt-note" data-i18n="ledger.slipPrivate">สลิปมีชื่อและข้อมูลส่วนตัว จึงไม่ลงบนเว็บ</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<section class="section" id="photos" aria-labelledby="photosTitle">
+  <div class="wrap">
+    <h2 id="photosTitle" data-i18n="photos.title">รูปจากวันที่เอาคุกกี้ไปให้น้อง</h2>
+    <p class="section-sub" data-i18n="photos.sub">ถ่ายตอนเอาคุกกี้กับโน้ตไปส่ง</p>
+    <div class="gallery" id="gallery"></div>
+    <p class="fine consent" data-i18n="photos.consent">รูปที่เห็นหน้าน้อง เราลงเฉพาะที่ได้รับอนุญาตเป็นหนังสือแล้ว</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img class="footer-art" src="images/footer-sit.webp" width="96" height="96" alt="" loading="lazy">
+      <p class="brand-name footer-name">Chip City</p>
+    </div>
+    <div>
+      <h2 class="footer-title" data-i18n="footer.contact">ติดต่อร้าน</h2>
+      <ul class="socials" id="socials"></ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 Chip City</span>
+  </div>
+</footer>
+
+<!-- ============ DIALOGS ============ -->
+<dialog class="sheet note-sheet" id="noteDialog" aria-labelledby="noteTitle">
+  <button class="sheet-close" type="button" data-close aria-label="ปิด" data-i18n-attr="aria-label:common.close"><span data-icon="close"></span></button>
+
+  <form id="noteForm" novalidate>
+    <h2 id="noteTitle" data-i18n="note.title">เขียนโน้ตถึงน้อง</h2>
+    <p class="fine" id="noteHint" data-i18n="note.hint">สั้นๆ ก็ได้ รบกวนอย่าใส่เบอร์โทร ไลน์ หรือที่อยู่ เพื่อความเป็นส่วนตัวของทุกคน</p>
+
+    <div class="note-paper">
+      <p class="hand note-to" data-i18n="note.to">ถึง น้องๆ</p>
+      <label class="sr-only" for="noteMessage" data-i18n="note.messageLabel">ข้อความ</label>
+      <textarea class="ruled" id="noteMessage" rows="5" maxlength="300" required aria-describedby="noteHint noteCounter noteError" placeholder="เช่น กินคุกกี้ให้อร่อยนะ วันนี้ก็สู้ๆ" data-i18n-attr="placeholder:note.placeholder"></textarea>
+      <label class="field-label" for="noteName" data-i18n="note.nameLabel">จาก (ไม่ใส่ก็ได้)</label>
+      <input class="hand-input" id="noteName" type="text" maxlength="40" autocomplete="nickname" placeholder="ชื่อเล่น" data-i18n-attr="placeholder:note.namePlaceholder">
+    </div>
+    <div class="field-meta">
+      <p class="error" id="noteError" role="alert" hidden></p>
+      <span id="noteCounter">0 / 300</span>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="noteWebsite" data-i18n="note.honeypot">เว้นช่องนี้ว่างไว้</label>
+      <input id="noteWebsite" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="sheet-foot">
+      <p class="fine" data-i18n="note.privacy">ไม่แสดงบนเว็บ เราอ่านก่อน แล้วพิมพ์ลงกระดาษไปให้น้อง พร้อมชื่อที่ใส่ไว้</p>
+      <button class="btn" type="submit" id="noteSubmit"><span id="noteSubmitLabel" data-i18n="note.submit">ส่งโน้ตลงโหล</span></button>
+    </div>
+    <details class="data-note">
+      <summary data-i18n="note.dataTitle">เราเก็บข้อมูลอะไรบ้าง</summary>
+      <p class="fine" data-i18n="note.dataBody">ข้อความกับชื่อเก็บไว้ในระบบของร้านจนกว่าเราจะลบ เพื่อกันสแปม เราเก็บรหัสที่แปลงมาจาก IP ไว้ชั่วคราว (ย้อนกลับเป็น IP ไม่ได้ และไม่เก็บ IP จริง) เว็บนี้อยู่บน Cloudflare และโหลดตัวอักษรจาก Google ซึ่งเห็น IP ของผู้เข้าชมตามปกติ อยากให้ลบโน้ต ทักร้านทางช่องทางท้ายหน้า แล้วบอกข้อความกับชื่อที่ใส่ไว้</p>
+    </details>
+    <p class="fine sample-note" id="noteSample" hidden data-i18n="note.sampleMode">โหมดตัวอย่าง: โน้ตนี้เก็บไว้ในเครื่องนี้เท่านั้น</p>
+  </form>
+
+  <div class="note-success" id="noteSuccess" tabindex="-1" hidden>
+    <img class="success-art" src="images/note-sent.webp" width="176" height="158" alt="">
+    <h2 data-i18n="note.successTitle">โน้ตลงโหลแล้ว</h2>
+    <p class="success-count" id="noteSuccessCount"></p>
+    <p data-i18n="note.successBody">เราจะพิมพ์ลงกระดาษ แล้วเอาไปให้น้องตอนไปส่งคุกกี้ ไปส่งแล้วจะลงรูปวันนั้นไว้ในหน้านี้ ขอบคุณมากนะ</p>
+    <div class="actions actions-center">
+      <button class="btn btn-ghost" type="button" id="noteAgain" data-i18n="note.again">เขียนอีกใบ</button>
+      <button class="btn" type="button" data-close data-i18n="note.done">เสร็จแล้ว</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet-wide" id="lightbox" aria-labelledby="lightboxTitle">
+  <button class="sheet-close" type="button" data-close aria-label="ปิด" data-i18n-attr="aria-label:common.close"><span data-icon="close"></span></button>
+  <h2 class="sr-only" id="lightboxTitle" data-i18n="lightbox.title">รูปจากวันที่เอาคุกกี้ไปให้น้อง</h2>
+  <div class="media-frame" id="lightboxFrame"></div>
+  <div class="lightbox-bar">
+    <button class="icon-btn" type="button" id="lightboxPrev" aria-label="รูปก่อนหน้า" data-i18n-attr="aria-label:lightbox.prev"><span data-icon="prev"></span></button>
+    <p id="lightboxCaption"></p>
+    <button class="icon-btn" type="button" id="lightboxNext" aria-label="รูปถัดไป" data-i18n-attr="aria-label:lightbox.next"><span data-icon="next"></span></button>
+  </div>
+</dialog>
+
+</body>
+</html>

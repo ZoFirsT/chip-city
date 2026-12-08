@@ -1,0 +1,35 @@
+# Cloudflare settings for the Chip City site (free plan).
+# Deploy with:  npx wrangler deploy
+
+name = "chip-city"
+main = "worker/index.js"
+compatibility_date = "2026-06-01"
+
+# The site's address. The domain must be in the same Cloudflare account; Cloudflare
+# makes the DNS record and HTTPS certificate on deploy. The workers.dev address is
+# switched off so the site has one address only. To use workers.dev instead, delete
+# the routes line and set workers_dev = true (then fix og:image in public/index.html).
+routes = [{ pattern = "chipcity.syntheix.cloud", custom_domain = true }]
+workers_dev = false
+preview_urls = false
+
+# Files in /public are served directly. /api/* always goes to the Worker code
+# first (so opening a slip picture in a new tab works); any other address with
+# no file gets the friendly 404.html.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+# The database for notes, transfers and photos.
+# Created with "npx wrangler d1 create chip-city" (region APAC).
+[[d1_databases]]
+binding = "DB"
+database_name = "chip-city"
+database_id = "e243766e-fc1c-4b04-9514-41469f48892a"
+
+[observability]
+enabled = true
+
+# The admin password is not kept in this file.
